@@ -1,0 +1,225 @@
+
+
+/* ============================================
+   RESPONSIVIDADE MOBILE - KAIBA TRADER
+   ============================================ */
+
+html {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* Tablets e celulares */
+@media (max-width: 768px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .dashboard-container {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .header-actions {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .kpi-card {
+        min-width: 0;
+        padding: 12px;
+        border-radius: 16px;
+    }
+
+    .kpi-value {
+        font-size: clamp(1rem, 4vw, 1.4rem);
+        overflow-wrap: anywhere;
+    }
+
+    .form-section {
+        padding: 15px;
+        border-radius: 20px;
+    }
+
+    .initial-capital-area {
+        padding: 12px;
+    }
+
+    .initial-capital-input-group,
+    .form-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .input-group {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .btn-set-capital,
+    .btn-add {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .insight-row {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .chart-card,
+    .stats-card {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .table-wrapper {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .data-table {
+        min-width: 600px;
+    }
+}
+
+/* Celulares pequenos */
+@media (max-width: 480px) {
+
+    .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .logo-area h1 {
+        font-size: 1.4rem;
+    }
+
+    .badge-date,
+    .sync-status {
+        font-size: 0.7rem;
+    }
+
+    .chart-card,
+    .stats-card {
+        padding: 12px;
+    }
+
+    .chart-card .card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .chart-filters {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .user-info {
+        max-width: 100%;
+    }
+}
+
+
+/* RESPONSIVIDADE DOS COMPONENTES */
+
+@media (max-width: 768px) {
+
+    .goals-container,
+    .risk-container,
+    .journal-container,
+    .alerts-container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .performance-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .summary-grid,
+    .stats-summary,
+    .trades-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .alert-input-group {
+        flex-wrap: wrap;
+    }
+
+    .stats-container {
+        padding: 12px;
+    }
+
+    .plans-compare {
+        overflow-x: auto;
+    }
+
+    .compare-row {
+        min-width: 550px;
+    }
+
+    .section-header {
+        padding: 1rem;
+    }
+
+    .section-header h2 {
+        font-size: 1.4rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .performance-summary,
+    .summary-grid,
+    .stats-summary,
+    .trades-summary {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .goal-card,
+    .risk-card,
+    .risk-result,
+    .journal-form,
+    .journal-list,
+    .alert-form,
+    .alerts-list {
+        min-width: 0;
+        padding: 12px;
+    }
+
+    .goal-value span {
+        font-size: 1.4rem;
+    }
+
+    .goal-modal-content {
+        width: 95%;
+        padding: 1.2rem;
+    }
+
+    .goal-modal-buttons {
+        flex-wrap: wrap;
+    }
+}
