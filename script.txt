@@ -1,0 +1,57 @@
+function toggleSidebar() {
+  const sidebar = document.getElementById("sidebar");
+  const overlay = document.getElementById("overlay");
+
+  sidebar.classList.toggle("active");
+  overlay.classList.toggle("active");
+}
+
+function navigateTo(page) {
+    console.log('📱 Navegando para:', page);
+    
+    // Atualizar menu ativo
+    document.querySelectorAll('.menu-item').forEach(item => {
+        item.classList.remove('active');
+    });
+    const activeMenuItem = document.querySelector(`.menu-item[data-page="${page}"]`);
+    if (activeMenuItem) activeMenuItem.classList.add('active');
+    
+    // Esconder todas as seções - USE OS IDs CORRETOS
+    const sections = ['dashboardSection', 'tradesSection', 'analyticsSection', 'plansSection', 'profileSection', 'settingsSection'];
+    sections.forEach(section => {
+        const el = document.getElementById(section);
+        if (el) el.style.display = 'none';
+    });
+    
+    // Mostrar a seção selecionada
+    const activeSection = document.getElementById(`${page}Section`);
+    if (activeSection) {
+        activeSection.style.display = 'block';
+        console.log('✅ Seção mostrada:', `${page}Section`);
+    } else {
+        console.error('❌ Seção não encontrada:', `${page}Section`);
+        // Tentativa com nome alternativo
+        const altSection = document.getElementById(`${page}PageSection`);
+        if (altSection) altSection.style.display = 'block';
+    }
+    
+    // Fechar sidebar no mobile
+    if (window.innerWidth <= 768) closeSidebar();
+    
+    // Salvar página atual
+    localStorage.setItem('current_page', page);
+    
+    // Atualizar dados específicos da página
+    if (page === 'trades' && typeof window.updateFullTradesTable === 'function') {
+        window.updateFullTradesTable();
+    }
+    if (page === 'analytics' && typeof window.updateAnalytics === 'function') {
+        window.updateAnalytics();
+    }
+    if (page === 'profile' && typeof window.loadProfileData === 'function') {
+        window.loadProfileData();
+    }
+    if (page === 'settings' && typeof window.loadSettings === 'function') {
+        window.loadSettings();
+    }
+}

@@ -1,0 +1,90 @@
+// ============================================
+// SIDEBAR CONFIGURATION
+// Arquivo para controlar quais seções estão ativas/bloqueadas
+// Coloque este arquivo na RAIZ do projeto (mesma pasta do index.html)
+// ============================================
+
+const SIDEBAR_CONFIG = {
+    // ============================================
+    // SEÇÕES ATIVAS (true = ativa, false = bloqueada)
+    // ============================================
+    
+    // Dashboard Principal
+    dashboardSection: true,        // Dashboard principal (sempre ativo)
+    
+    // Seções de Trades
+    registerTradeSection: true,    // Formulário de registro de trades
+    tradesSection: true,           // Histórico completo de trades
+    
+    // Análises e Estatísticas
+    analyticsSection: true,        // Análises avançadas
+    statsSection: true,            // Estatísticas com histograma
+    
+    // Ferramentas
+    riskSection: false,            // Calculadora de Risco
+    journalSection: false,         // Trade Journal
+    alertsSection: false,          // Alertas de preço
+    performanceSection: false,     // Performance por ativo
+    goalsSection: true,            // Sistema de metas
+    btcOcoSection: false,          // BTC OCO Tool
+    resumoSection: true,           // Resumo/Dicas
+    contactSection: true,          // Contato/Redes Sociais
+    
+    // Conta e Configurações
+    plansPageSection: true,        // Planos pagos
+    profileSection: true,          // Perfil do usuário
+    settingsSection: true,         // Configurações
+    
+    // ============================================
+    // CONFIGURAÇÕES ADICIONAIS
+    // ============================================
+    
+    // Mensagem exibida quando uma seção está bloqueada
+    blockMessage: '🔒 Esta funcionalidade está temporariamente indisponível. Em breve disponível!',
+    
+    // Mostrar badge de "Em breve" nos itens bloqueados
+    showComingSoonBadge: true,
+    
+    // Cor do badge de bloqueio
+    badgeColor: '#f59e0b',
+    
+    // Bloquear automaticamente por plano (se true, usa o plano do usuário)
+    autoBlockByPlan: false,
+    
+    // Planos permitidos para cada seção (se autoBlockByPlan for true)
+    planRequirements: {
+        riskSection: ['pro', 'premium', 'enterprise'],
+        journalSection: ['pro', 'premium', 'enterprise'],
+        alertsSection: ['pro', 'premium', 'enterprise'],
+        performanceSection: ['pro', 'premium', 'enterprise'],
+        btcOcoSection: ['premium', 'enterprise']
+    }
+};
+
+// ============================================
+// FUNÇÕES AUXILIARES (NÃO PRECISA MODIFICAR)
+// ============================================
+
+// Verificar se uma seção está ativa
+function isSectionActive(sectionName) {
+    return SIDEBAR_CONFIG[sectionName] === true;
+}
+
+// Obter mensagem de bloqueio
+function getBlockMessage() {
+    return SIDEBAR_CONFIG.blockMessage;
+}
+
+// Verificar se deve mostrar badge "Em breve"
+function showComingSoonBadge() {
+    return SIDEBAR_CONFIG.showComingSoonBadge;
+}
+
+// Exportar para uso global
+window.SIDEBAR_CONFIG = SIDEBAR_CONFIG;
+window.isSectionActive = isSectionActive;
+window.getBlockMessage = getBlockMessage;
+window.showComingSoonBadge = showComingSoonBadge;
+
+console.log('📋 Sidebar Config carregado!');
+console.log('🔧 Configuração atual:', SIDEBAR_CONFIG);
